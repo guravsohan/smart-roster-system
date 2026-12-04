@@ -9,7 +9,7 @@ const weekKey = (iso) => {
   return toISO(d);
 };
 
-export function generateRoster({ employees, processes, assignments, holidays, leaves, days }) {
+export function generateRoster({ employees, processes, assignments, holidays, leaves, days, overrides = {} }) {
   const demand = buildDemand(processes, days, holidays);
   const holidaySet = new Set(holidays.map((h) => h.date));
   const activeEmployees = employees.filter((e) => e.active);
@@ -109,6 +109,11 @@ export function generateRoster({ employees, processes, assignments, holidays, le
         unplacedOffs.push({ employeeId: e.id, week: wk, missing: toPlace });
       }
     });
+  });
+
+  Object.entries(overrides).forEach(([key, status]) => {
+    const [empId, iso] = key.split("|");
+    if (roster[empId] && roster[empId][iso] !== undefined) roster[empId][iso] = status;
   });
 
   const gaps = [];
