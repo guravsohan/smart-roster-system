@@ -13,3 +13,8 @@
 11. Pod leads are also employees and are scheduled like anyone else.
 12. Dates use the format YYYY-MM-DD. Day numbers follow JavaScript (0 = Sunday).
 13. One shift per day. Shift timings are out of scope. "Overlapping responsibilities" is flagged as a warning when one employee carries too many processes on a day.
+14. Sample data has 25 brands: 20 solo (80%) and 5 multi-person (2 or 3 people).
+15. Zestiva is a deliberate solo brand with a 365-day process. It cannot give its only employee a weekly off without a backup, so the system must flag it.
+16. Meera Pillai works on FitFuel and PureHome (cross-brand employee).
+17. FitFuel CS needs 2 people on 31 Dec 2026 (date override).
+18. First employee listed in each pod is that pod's lead.
